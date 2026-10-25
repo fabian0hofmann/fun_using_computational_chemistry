@@ -12,6 +12,8 @@ add_library(inputlib STATIC
         src/inputlib/readinp.hpp
         src/inputlib/readmat.cpp
         src/inputlib/readmat.hpp
+        src/inputlib/readbas.cpp
+        src/inputlib/readbas.hpp
 )
 target_include_directories(inputlib PUBLIC src/inputlib)
 target_link_libraries(inputlib PUBLIC Eigen3::Eigen)
