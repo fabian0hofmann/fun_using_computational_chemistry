@@ -29,15 +29,19 @@ target_include_directories(huckellib PUBLIC src/huckellib)
 target_link_libraries(huckellib PUBLIC Eigen3::Eigen)
 
 # --- Hückel executable ---
-add_executable(fun_using_computational_chemistry
+add_executable(huckel
         src/huckellib/huckel_driver.cpp
-        src/testlib/testbasis.cpp
 )
-target_link_libraries(fun_using_computational_chemistry PRIVATE
+target_link_libraries(huckel PRIVATE
         inputlib
         huckellib
         Eigen3::Eigen
 )
-set_target_properties(fun_using_computational_chemistry PROPERTIES
-        OUTPUT_NAME "huckel"
+
+# --- Basis test driver executable ---
+add_executable(testbasis
+        src/testlib/testbasis.cpp
+)
+target_link_libraries(testbasis PRIVATE
+        inputlib
 )
